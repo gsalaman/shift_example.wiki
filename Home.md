@@ -4,8 +4,12 @@ Let's say you only have one output pin, but want to drive four LEDs.  You can us
 
 ## High level
 Here's an example, using a four bit shift register to drive four outputs.  Serial data is sent on Sout, and that data appears on the four Data lines (D3, D2, D1, and D0). 
-![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg)  
-We first send the blue "1", then the red "0", then the green "1", then the purple "1".  Those bits make their way to the appropriate data lines
+![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg) 
+ 
+We first send the blue "1", then the red "0", then the green "1", then the purple "1".  Those bits make their way to the appropriate data lines.  
+
+Pretty cool, huh?  One input line to drive four outputs.  Note that we've picked "four outputs" arbitrarily...we can make that as big or as small as we want.  Want 16 outputs?  You just have to shift in 16 bits rather than four...but you are still doing that with only one line.
+
 ## Looking inside (simple version)
 So let's peek at what is going on inside.  
 Our four-bit shift register has four "memory" elements...labeled below as R3, R2, R1, and R0.  
@@ -23,11 +27,18 @@ Second bit:  the red 0.  Note the blue 1 has now shifted up to R1.
 ![shift_no_clk2](https://user-images.githubusercontent.com/43499190/46910817-82720a80-cf08-11e8-96a7-c356f863e9c2.jpg)
 ###  Third bit
 Third bit:  the green 1.  Blue 1 is now in R2, and Red 0 is now in R1.
+Missing diagram goes here.
 
 ### Fourth bit
 Fourth bit:  the purple 1.  Blue 1 is now in R3, Red 0 R2, Green 1 R1, and our purple 1 is in R0.  
 
 ![shift_no_clk4](https://user-images.githubusercontent.com/43499190/46910812-82720a80-cf08-11e8-9bf0-e8b6f967cc5b.jpg)  
 Whew!  We're done...all four bits now available on the appropriate data lines!
-##
+## Timing
+
+
+So how does the shift register know when to both store our input and shift the other values up?  Well, remember how I said that you can use one pin to do multiple outputs?  Well, I lied a little...for our application, we're gonna use a clock signal to let the circuit know *when* to do that sampling and shifting.  We put the serial bit on Sout, and then pulse the clock signal to let the circuit know to sample it.  
+
+Here's a timing diagram showing all lines at the same time:
+  
 ![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)
