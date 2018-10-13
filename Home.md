@@ -44,7 +44,12 @@ Here's a timing diagram showing all lines at the same time:
 ![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)  
 
 Note that on the rising edge of Clk, we:
-* Put R2 into R3.
-* Put R1 into R2.
-* Put R0 into R1.
-* Put Sout into R0.
+* Put R2 into R3.  (Goes out D3)
+* Put R1 into R2.  (Goes out D2)
+* Put R0 into R1.  (Goes out D1)
+* Put Sout into R0.(Goes out D0)
+
+## Data wiggle
+
+
+This solutions is a standard shift implementation...for example, for the 74165 8-bit shift register.  Note that your Data lines are wiggling as the bits are shifting in...in the example above, D1 changes from 0 to 1 to 
