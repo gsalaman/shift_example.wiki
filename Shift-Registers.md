@@ -6,9 +6,13 @@ Let's say you only have one output pin, but want to drive four LEDs.  You can us
 Here's an example, using a four bit shift register to drive four outputs.  Serial data is sent on Sout, and that data appears on the four Data lines (D3, D2, D1, and D0). 
 ![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg)  
 We first send the blue "1", then the red "0", then the green "1", then the purple "1".  Those bits make their way to the appropriate data lines
+## Looking inside (simple version)
+So let's peek at what is going on inside.  
+Our four-bit shift register has four "memory" elements...labeled below as R3, R2, R1, and R0.  
+![shift_no_clk1](https://user-images.githubusercontent.com/43499190/46910816-82720a80-cf08-11e8-8494-907ab282c7a6.jpg)
 ##
+
 ![shift_no_clk4](https://user-images.githubusercontent.com/43499190/46910812-82720a80-cf08-11e8-9bf0-e8b6f967cc5b.jpg)
-![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg)
 ![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)
 ![shift_no_clk0](https://user-images.githubusercontent.com/43499190/46910815-82720a80-cf08-11e8-90fe-5d9fb43354a3.jpg)
 ![shift_no_clk1](https://user-images.githubusercontent.com/43499190/46910816-82720a80-cf08-11e8-8494-907ab282c7a6.jpg)
