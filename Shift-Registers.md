@@ -9,10 +9,15 @@ We first send the blue "1", then the red "0", then the green "1", then the purpl
 ## Looking inside (simple version)
 So let's peek at what is going on inside.  
 Our four-bit shift register has four "memory" elements...labeled below as R3, R2, R1, and R0.  
-![shift_no_clk0](https://user-images.githubusercontent.com/43499190/46910815-82720a80-cf08-11e8-90fe-5d9fb43354a3.jpg)
-To start, we're gonna assume that each of those registers are zeroed out...hence the zero inside all of them.
+![shift_no_clk0](https://user-images.githubusercontent.com/43499190/46910815-82720a80-cf08-11e8-90fe-5d9fb43354a3.jpg)  
+To start, we're gonna assume that each of those registers are zeroed out...hence the zero inside all of them.  
 Whenever we grab an input, the data from each of these registers "shifts up" to the next register, and the input goes on the first register (R0).
-###
+  
+
+Here's the first bit coming in:  the blue 1.  Note that it goes into R0, and the existing zeros all shift up.
+
+![shift_no_clk1](https://user-images.githubusercontent.com/43499190/46910816-82720a80-cf08-11e8-8494-907ab282c7a6.jpg)
+##
 ![shift_no_clk4](https://user-images.githubusercontent.com/43499190/46910812-82720a80-cf08-11e8-9bf0-e8b6f967cc5b.jpg)
 ![shift_no_clk1](https://user-images.githubusercontent.com/43499190/46910816-82720a80-cf08-11e8-8494-907ab282c7a6.jpg)
 ##
