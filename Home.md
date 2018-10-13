@@ -41,4 +41,10 @@ So how does the shift register know when to both store our input and shift the o
 
 Here's a timing diagram showing all lines at the same time:
   
-![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)
+![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)  
+
+Note that on the rising edge of Clk, we:
+* Put R2 into R3.
+* Put R1 into R2.
+* Put R0 into R1.
+* Put Sout into R0.
