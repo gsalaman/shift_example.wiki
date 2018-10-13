@@ -1,4 +1,11 @@
-Welcome to the shift_example wiki!
+# Shift Registers
+A shift register lets you use a single line to drive multiple outputs.  One application:  
+Let's say you only have one output pin, but want to drive four LEDs.  You can use the strategy below to make this happen.
+
+## High level
+Here's an example, using a four bit shift register to drive four outputs.  Serial data is sent on Sout, and that data appears on the four Data lines (D3, D2, D1, and D0). 
+![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg)
+##
 ![shift_no_clk4](https://user-images.githubusercontent.com/43499190/46910812-82720a80-cf08-11e8-9bf0-e8b6f967cc5b.jpg)
 ![shift_simple](https://user-images.githubusercontent.com/43499190/46910813-82720a80-cf08-11e8-92f3-cf797f0370e3.jpg)
 ![shift_timiing](https://user-images.githubusercontent.com/43499190/46910814-82720a80-cf08-11e8-9a22-ea25a88f929a.jpg)
