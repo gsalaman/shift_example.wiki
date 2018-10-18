@@ -58,3 +58,16 @@ Example:  let's say we're using this to control four LEDs.  We want to go from:
 ON ON OFF OFF  
 to   
 ON OFF ON OFF  
+To get to this state, we need to shift: 1, 0, 1, 0.  However, that shifts the previous state, so our LEDs will go through the following:  
+START:  ON ON OFF OFF
+Shift 1: ON OFF OFF ON
+Shift 0: OFF OFF ON OFF
+Shift 1: OFF ON OFF ON
+Shift 0: ON OFF ON OFF  
+Note that to get to our desired state, the LEDs have "blinked" through incorrect states.  
+[redo this with a better color-coded diagram...]  
+
+To avoid this, we can put in a series of "latches".  These are elements that store 1 bit.  If they detect a rising-edge on the latch signal, they store the bit on the input (and present it at the output)...otherwise they're just presenting the previously stored bit.
+
+So, in the example above, we can do our four shifts, and then latch the data.
+[example pic goes here]
