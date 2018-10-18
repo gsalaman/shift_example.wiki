@@ -27,7 +27,7 @@ Second bit:  the red 0.  Note the blue 1 has now shifted up to R1.
 ![shift_no_clk2](https://user-images.githubusercontent.com/43499190/46910817-82720a80-cf08-11e8-96a7-c356f863e9c2.jpg)
 ###  Third bit
 Third bit:  the green 1.  Blue 1 is now in R2, and Red 0 is now in R1.
-Missing diagram goes here.
+![shift_no_clk3](https://user-images.githubusercontent.com/43499190/47187883-0a825680-d2f3-11e8-896b-f4888821a3f1.jpg)
 
 ### Fourth bit
 Fourth bit:  the purple 1.  Blue 1 is now in R3, Red 0 R2, Green 1 R1, and our purple 1 is in R0.  
