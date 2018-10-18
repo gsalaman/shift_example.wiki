@@ -54,4 +54,7 @@ Note that on the rising edge of Clk, we:
 
 This solutions is a standard shift implementation...for example, for the 74165 8-bit shift register.  Note that your Data lines are wiggling as the bits are shifting in...in the example above, D1 changes from 0 to 1 to 0 to it's final value of 1.  That wiggle may be okay for whatever you've got looking at D1, but it may not.  
 
-Example:  let's say we're using this to control four lights around our house...D3 turns on and off the north light, D2 the South, D1 the East, and D0 the west.  We start by turning on the South and East lights, but then want to turn off south and turn on north.  
+Example:  let's say we're using this to control four LEDs.  We want to go from:  
+ON ON OFF OFF  
+to   
+ON OFF ON OFF  
